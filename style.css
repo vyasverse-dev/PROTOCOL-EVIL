@@ -1,0 +1,178 @@
+/* Enhanced System Stats with Scanline effect */
+
+:root {
+    --neon-blue: #00d2ff;
+    --neon-red: #ff0055;
+    --glass: rgba(15, 15, 25, 0.7);
+}
+
+body, html { 
+    margin: 0; padding: 0; width: 100%; height: 100%; 
+    background: #000; overflow: hidden; 
+}
+
+.stage {
+    width: 100vw; height: 100vh; position: relative;
+    display: flex; justify-content: center; align-items: center;
+    background: #000;
+}
+
+#bg-image {
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover;
+    /* This speed matches the 800ms slide logic in your script */
+    transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1), filter 0.5s;
+    z-index: 1;
+}
+
+/* Add this to make sure the boot text stays centered on small screens */
+.boot-text {
+    max-width: fit-content;
+    border-right: 2px solid var(--neon-blue);
+    white-space: nowrap; 
+    padding-right: 10px;
+    overflow: hidden;
+    animation: typing 2s steps(30, end), blink 0.5s step-end infinite;
+}
+
+.system-stats {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: var(--neon-blue);
+    font-size: 12px;
+    z-index: 10;
+    line-height: 1.5;
+    text-shadow: 0 0 5px var(--neon-blue);
+    font-family: 'Courier New', monospace;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 10px;
+    border-left: 2px solid var(--neon-blue);
+}
+
+/* Advanced Chaos/Glitch Effect */
+.glitch-active { 
+    animation: shake 0.15s infinite; 
+    filter: contrast(1.5) brightness(1.2);
+}
+
+.glitch-active #bg-image {
+    filter: hue-rotate(270deg) saturate(3);
+    /* Creates a "ghosting" RGB split effect */
+    clip-path: inset(10% 0 30% 0); 
+}
+
+/* The "Shaking" Animation */
+@keyframes shake {
+    0% { transform: translate(0); }
+    20% { transform: translate(-5px, 5px); }
+    40% { transform: translate(-5px, -5px); }
+    60% { transform: translate(5px, 5px); }
+    80% { transform: translate(5px, -5px); }
+    100% { transform: translate(0); }
+}
+
+/* Adding a CRT Scanline overlay for immersion */
+.stage::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 5;
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+}
+
+/* Glassmorphic UI HUD */
+.hud-overlay {
+    position: absolute; 
+    bottom: 5vh; 
+    width: 70%;
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px; 
+    padding: 30px; 
+    color: white;
+    z-index: 10; 
+    text-align: center; 
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+}
+
+.hud-overlay h2, .hud-overlay .instruction {
+    transition: opacity 0.5s ease-in-out;
+}
+
+.instruction {
+    margin-top: 15px; 
+    font-size: 12px; 
+    color: var(--neon-blue);
+    text-transform: uppercase; 
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* Cinematic Shutter Transition */
+#shutter {
+    position: fixed; 
+    inset: 0; 
+    background: #000;
+    z-index: 1000; 
+    display: none;
+}
+
+/* Boot Screen Overlay */
+#boot-screen {
+    position: fixed; inset: 0; background: #000; z-index: 2000;
+    display: flex; justify-content: center; align-items: center;
+    color: var(--neon-blue); font-family: 'Courier New', monospace;
+}
+
+.boot-text {
+    border-right: 2px solid var(--neon-blue);
+    white-space: nowrap; overflow: hidden;
+    animation: typing 2s steps(30, end), blink 0.5s step-end infinite;
+}
+
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--neon-blue) } }
+
+/* Cinematic Slide Transition */
+#bg-image {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1), filter 0.5s;
+}
+
+/* While changing, we slide it slightly and blur it */
+.sliding {
+    transform: scale(1.1) translateX(100%) !important;
+    filter: blur(10px) brightness(2);
+}
+
+#end-screen {
+    position: fixed; inset: 0; background: #000; z-index: 3000;
+    display: flex; justify-content: center; align-items: center;
+    color: var(--neon-blue); font-family: 'Courier New', monospace;
+    text-align: center;
+}
+
+.terminal-end h1 { font-size: 2rem; text-shadow: 0 0 20px var(--neon-blue); }
+
+.terminal-end button {
+    margin-top: 30px; background: transparent; border: 1px solid var(--neon-blue);
+    color: var(--neon-blue); padding: 10px 20px; cursor: pointer;
+    font-family: inherit; transition: 0.3s;
+}
+
+.terminal-end button:hover {
+    background: var(--neon-blue); color: #000; box-shadow: 0 0 20px var(--neon-blue);
+}
+
+.glitch-text {
+    font-weight: bold; color: var(--neon-red);
+    animation: shake 0.5s infinite;
+}
